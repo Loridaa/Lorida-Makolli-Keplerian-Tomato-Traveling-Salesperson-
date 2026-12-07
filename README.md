@@ -141,10 +141,20 @@ problems/               instancat zyrtare (ESA, GPL-3.0)
 solutions/              zgjidhjet më të mira (vektori x)
 submissions/            skedarët JSON për dorëzim
 ```
-
 ## Analiza dhe kufizimet
-* **easy:** shkalla ka hapa 6°, dhe 12° kërkojnë ≥ 120 m/s, prandaj renditja e saj është e
-  detyruar. Edhe me kohë ideale për çdo transfer, kjo strukturë jep ≈ 106.7 ditë; ILS me
-  > 70 000 *kicks* nuk e përmirësoi më 114.917.
+* **easy:** shkalla ka hapa 6°, dhe 12° kërkojnë ≥ 120 m/s, prandaj renditja brenda saj është
+  pothuajse e detyruar. Edhe me kohë ideale për çdo transfer, kjo strukturë jep ≈ 106.7 ditë.
+  Për zgjidhjen 114.917 kemi verifikuar se:
+  1. çdo transfer është mbërritja më e hershme e mundshme (kontroll me rrjetë 0.005 ditë);
+  2. asnjë renditje brenda 6 grupeve (3 në orbitën e ulët, 3 në të lartën) nuk e përmirëson;
+  3. asnjë nga 78 pozicionet alternative të kalimit te grupi 90° i ulët nuk e përmirëson;
+  4. ILS me > 70 000 *kicks* dhe një ekzekutim i pavarur 8-orësh nga zero
+     (`--fresh --seed 11`, rezultati 116.735) nuk e kaluan.
+
+  Pra 114.917 është optimumi i kësaj familjeje rrugësh. Rezultatet rreth 111.76 në leaderboard
+  tregojnë se ekziston një strukturë globalisht e ndryshme, të cilën kërkimi ynë lokal nuk e arrin.
+  Gjatë kontrollit gjetëm edhe pika të izoluara ku zgjidhësi Lambert jep ΔV artificialisht të ulët
+  (artefakte numerike: p.sh. 73 m/s në një pikë, ≈ 336 m/s në pikat fqinje 0.0005 ditë larg),
+  të cilat i kemi shmangur qëllimisht.
 * **medium / hard:** pjesa më e madhe e kohës shkon te shkalla e orbitës së lartë
   (`python analyze.py hard`); ILS dhe ekzekutimet e gjata kanë dhënë përmirësimet më të mëdha.
